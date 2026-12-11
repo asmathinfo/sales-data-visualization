@@ -1,0 +1,25 @@
+<div class="log-card">
+  <button class="toggle" (click)="toggle()">
+    🕑 View History ({{ logs.length }})
+    <span class="chevron" [class.open]="open">▾</span>
+  </button>
+
+  <div class="log-body" *ngIf="open">
+    <p class="empty" *ngIf="!logs.length">No views recorded yet.</p>
+
+    <div class="entry" *ngFor="let entry of logs">
+      <div class="entry-head">
+        <span class="timestamp">{{ entry.viewedAt | date: 'medium' }}</span>
+        <span class="viewer">by {{ entry.viewedBy }}</span>
+      </div>
+      <div class="entry-file" *ngIf="entry.fileName">{{ entry.fileName }}</div>
+      <div class="entry-signal" *ngIf="topSignal(entry) as signal">
+        Market signal: <strong>{{ signal.product }}</strong>
+        <span [class.positive]="(signal.growthPct ?? 0) >= 0" [class.negative]="(signal.growthPct ?? 0) < 0">
+          ({{ signal.avgMonthlyUnits }} units/mo{{ signal.growthPct !== null ? ', ' + (signal.growthPct > 0 ? '+' : '') + signal.growthPct + '%' : '' }})
+        </span>
+        <span class="badge" *ngIf="signal.recommended">⭐ Best Market</span>
+      </div>
+    </div>
+  </div>
+</div>
