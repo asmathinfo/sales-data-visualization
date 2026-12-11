@@ -1,0 +1,18 @@
+<div class="batch-bar" *ngIf="batches.length">
+  <span class="batch-label">Datasets:</span>
+  <button
+    class="batch-pill"
+    [class.active]="selectedBatchId === null"
+    (click)="select(null)"
+  >
+    All uploads
+  </button>
+  <button
+    class="batch-pill"
+    *ngFor="let batch of batches"
+    [class.active]="selectedBatchId === batch._id"
+    (click)="select(batch._id)"
+  >
+    {{ batch.fileName }} <span class="batch-count">({{ batch.rowCount }})</span>
+  </button>
+</div>
