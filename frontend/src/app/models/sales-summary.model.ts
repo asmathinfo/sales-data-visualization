@@ -38,3 +38,17 @@ export interface UploadBatch {
   columns: string[];
   createdAt: string;
 }
+
+export interface ProductInsight {
+  product: string;
+  totalQuantity: number;
+  totalRevenue: number;
+  monthsActive: number;
+  avgMonthlyUnits: number;
+  growthPct: number | null;
+  firstMonth: string;
+  lastMonth: string;
+  fastMover: boolean;
+  investmentScore: number;
+  recommended?: boolean;
+}

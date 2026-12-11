@@ -1,0 +1,43 @@
+<div class="insights-card" *ngIf="insights.length">
+  <h3>🚀 Product Performance &amp; Investment Insights</h3>
+
+  <div class="callout" *ngIf="recommended">
+    <strong>{{ recommended.product }}</strong> is the strongest candidate to invest more in —
+    selling <strong>{{ recommended.avgMonthlyUnits }}</strong> units/month on average,
+    <span [class.positive]="(recommended.growthPct ?? 0) >= 0" [class.negative]="(recommended.growthPct ?? 0) < 0">
+      {{ recommended.growthPct !== null ? (recommended.growthPct > 0 ? '+' : '') + recommended.growthPct + '% trend' : 'steady demand' }}
+    </span>
+    over the last {{ recommended.monthsActive }} months.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Units Sold</th>
+        <th>Avg Units / Month</th>
+        <th>Active Period</th>
+        <th>Trend</th>
+        <th>Signal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of insights">
+        <td>{{ item.product }}</td>
+        <td>{{ item.totalQuantity }}</td>
+        <td>{{ item.avgMonthlyUnits }}</td>
+        <td>{{ item.firstMonth }} → {{ item.lastMonth }}</td>
+        <td>
+          <span *ngIf="item.growthPct === null">—</span>
+          <span *ngIf="item.growthPct !== null" [class.positive]="item.growthPct >= 0" [class.negative]="item.growthPct < 0">
+            {{ item.growthPct > 0 ? '+' : '' }}{{ item.growthPct }}%
+          </span>
+        </td>
+        <td>
+          <span class="badge fast" *ngIf="item.fastMover">🔥 Fast Mover</span>
+          <span class="badge invest" *ngIf="item.recommended">⭐ Invest</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
