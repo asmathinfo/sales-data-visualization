@@ -1,0 +1,10 @@
+<div class="upload-card">
+  <h2>Upload Sales Excel File</h2>
+  <input type="file" accept=".xlsx,.xls,.csv" (change)="onFileSelected($event)" />
+  <button (click)="upload()" [disabled]="uploading">
+    {{ uploading ? 'Uploading...' : 'Upload' }}
+  </button>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+</div>

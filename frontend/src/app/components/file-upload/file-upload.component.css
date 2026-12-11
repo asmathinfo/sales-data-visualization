@@ -1,0 +1,23 @@
+.upload-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 480px;
+  margin: 1.5rem auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.success {
+  color: #27ae60;
+}
