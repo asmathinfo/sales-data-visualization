@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { SalesSummary, UploadResult } from '../models/sales-summary.model';
+import { SalesSummary, UploadBatch, UploadResult } from '../models/sales-summary.model';
 
 @Injectable({ providedIn: 'root' })
 export class SalesService {
@@ -18,5 +18,17 @@ export class SalesService {
   getSummary(batchId?: string): Observable<SalesSummary> {
     const params = batchId ? `?batchId=${batchId}` : '';
     return this.http.get<SalesSummary>(`${this.apiUrl}/sales/summary${params}`);
+  }
+
+  getBatches(): Observable<UploadBatch[]> {
+    return this.http.get<UploadBatch[]>(`${this.apiUrl}/sales/batches`);
+  }
+
+  getSales(batchId?: string, page = 1, limit = 10) {
+    const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (batchId) params.set('batchId', batchId);
+    return this.http.get<{ items: any[]; total: number; page: number; limit: number }>(
+      `${this.apiUrl}/sales?${params.toString()}`
+    );
   }
 }

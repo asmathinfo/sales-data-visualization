@@ -30,3 +30,11 @@ export interface UploadResult {
   rowsInserted: number;
   columns: string[];
 }
+
+export interface UploadBatch {
+  _id: string;
+  fileName: string;
+  rowCount: number;
+  columns: string[];
+  createdAt: string;
+}
