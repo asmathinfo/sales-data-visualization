@@ -1,19 +1,30 @@
-<header class="navbar">
-  <div class="navbar-inner">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>{{ title }}</span>
-    </div>
-    <span class="brand-tag">MEAN Stack</span>
-  </div>
-</header>
+<ng-container *ngIf="!authService.isLoggedIn()">
+  <app-login (loggedIn)="onBatchSelected(null)"></app-login>
+</ng-container>
 
-<main class="page">
-  <app-file-upload (uploaded)="onUploaded($event)"></app-file-upload>
-  <app-batch-list [selectedBatchId]="currentBatchId" (selected)="onBatchSelected($event)"></app-batch-list>
-  <app-dashboard [batchId]="currentBatchId"></app-dashboard>
-  <app-product-insights [batchId]="currentBatchId"></app-product-insights>
-  <app-sales-table [batchId]="currentBatchId"></app-sales-table>
-</main>
+<ng-container *ngIf="authService.isLoggedIn()">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>{{ title }}</span>
+      </div>
+      <div class="navbar-right">
+        <span class="brand-tag">MEAN Stack</span>
+        <span class="owner-tag">👤 {{ authService.getUsername() }}</span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <app-file-upload (uploaded)="onUploaded($event)"></app-file-upload>
+    <app-batch-list [selectedBatchId]="currentBatchId" (selected)="onBatchSelected($event)"></app-batch-list>
+    <app-dashboard [batchId]="currentBatchId"></app-dashboard>
+    <app-product-insights [batchId]="currentBatchId"></app-product-insights>
+    <app-sales-table [batchId]="currentBatchId"></app-sales-table>
+    <app-activity-log></app-activity-log>
+  </main>
+</ng-container>
 
 <router-outlet></router-outlet>
