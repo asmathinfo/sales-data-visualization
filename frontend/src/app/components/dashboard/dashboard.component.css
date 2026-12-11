@@ -1,0 +1,48 @@
+.dashboard {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  font-family: Arial, sans-serif;
+}
+
+.totals {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.stat {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+
+.stat .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.stat .value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.chart-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.error {
+  color: #c0392b;
+  text-align: center;
+}

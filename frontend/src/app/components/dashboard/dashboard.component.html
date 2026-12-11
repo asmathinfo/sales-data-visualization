@@ -1,0 +1,43 @@
+<div class="dashboard">
+  <p *ngIf="loading">Loading sales data...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <ng-container *ngIf="summary && !loading">
+    <div class="totals">
+      <div class="stat">
+        <span class="label">Total Revenue</span>
+        <span class="value">{{ summary.totals.totalRevenue | number: '1.0-2' }}</span>
+      </div>
+      <div class="stat">
+        <span class="label">Total Quantity</span>
+        <span class="value">{{ summary.totals.totalQuantity }}</span>
+      </div>
+      <div class="stat">
+        <span class="label">Orders</span>
+        <span class="value">{{ summary.totals.orders }}</span>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Revenue by Month</h3>
+        <canvas baseChart [data]="monthlyChartData" [options]="lineOptions" type="line"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Top Products</h3>
+        <canvas baseChart [data]="productChartData" [options]="barOptions" type="bar"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Revenue by Category</h3>
+        <canvas baseChart [data]="categoryChartData" [options]="pieOptions" type="pie"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Revenue by Region</h3>
+        <canvas baseChart [data]="regionChartData" [options]="barOptions" type="bar"></canvas>
+      </div>
+    </div>
+  </ng-container>
+</div>
