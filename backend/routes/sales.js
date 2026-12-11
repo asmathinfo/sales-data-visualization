@@ -1,6 +1,7 @@
 const express = require('express');
 const Sale = require('../models/Sale');
 const UploadBatch = require('../models/UploadBatch');
+const ActivityLog = require('../models/ActivityLog');
 
 const router = express.Router();
 
@@ -150,7 +151,27 @@ router.get('/product-insights', async (req, res) => {
   insights.sort((a, b) => b.investmentScore - a.investmentScore);
   if (insights[0]) insights[0].recommended = true;
 
+  const batch = batchId ? await UploadBatch.findById(batchId).lean().catch(() => null) : null;
+  await ActivityLog.create({
+    viewedBy: req.user?.username || 'unknown',
+    batchId: batchId || null,
+    fileName: batch?.fileName || null,
+    signals: insights.map((i) => ({
+      product: i.product,
+      avgMonthlyUnits: i.avgMonthlyUnits,
+      growthPct: i.growthPct,
+      fastMover: i.fastMover,
+      recommended: !!i.recommended,
+    })),
+  });
+
   res.json(insights);
+});
+
+// GET /api/sales/activity-log
+router.get('/activity-log', async (req, res) => {
+  const logs = await ActivityLog.find().sort({ viewedAt: -1 }).limit(100).lean();
+  res.json(logs);
 });
 
 module.exports = router;
