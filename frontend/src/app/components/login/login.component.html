@@ -1,0 +1,24 @@
+<div class="login-shell">
+  <form class="login-card" (ngSubmit)="submit()">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Sales Data Visualization</span>
+    </div>
+    <h2>Owner Login</h2>
+    <p class="hint">This dashboard is private. Only the owner can view sales data.</p>
+
+    <label>
+      Username
+      <input type="text" name="username" [(ngModel)]="username" autocomplete="username" required />
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" required />
+    </label>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Signing in...' : 'Sign In' }}</button>
+  </form>
+</div>
