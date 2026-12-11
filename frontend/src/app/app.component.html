@@ -12,6 +12,7 @@
   <app-file-upload (uploaded)="onUploaded($event)"></app-file-upload>
   <app-batch-list [selectedBatchId]="currentBatchId" (selected)="onBatchSelected($event)"></app-batch-list>
   <app-dashboard [batchId]="currentBatchId"></app-dashboard>
+  <app-product-insights [batchId]="currentBatchId"></app-product-insights>
   <app-sales-table [batchId]="currentBatchId"></app-sales-table>
 </main>
 

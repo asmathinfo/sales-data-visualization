@@ -4,11 +4,19 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { BatchListComponent } from './components/batch-list/batch-list.component';
 import { SalesTableComponent } from './components/sales-table/sales-table.component';
+import { ProductInsightsComponent } from './components/product-insights/product-insights.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, FileUploadComponent, DashboardComponent, BatchListComponent, SalesTableComponent],
+  imports: [
+    RouterOutlet,
+    FileUploadComponent,
+    DashboardComponent,
+    BatchListComponent,
+    SalesTableComponent,
+    ProductInsightsComponent,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
