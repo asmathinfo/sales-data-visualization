@@ -1,8 +1,18 @@
-<main>
-  <h1 class="app-title">{{ title }}</h1>
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>{{ title }}</span>
+    </div>
+    <span class="brand-tag">MEAN Stack</span>
+  </div>
+</header>
 
+<main class="page">
   <app-file-upload (uploaded)="onUploaded($event)"></app-file-upload>
+  <app-batch-list [selectedBatchId]="currentBatchId" (selected)="onBatchSelected($event)"></app-batch-list>
   <app-dashboard [batchId]="currentBatchId"></app-dashboard>
+  <app-sales-table [batchId]="currentBatchId"></app-sales-table>
 </main>
 
 <router-outlet></router-outlet>
