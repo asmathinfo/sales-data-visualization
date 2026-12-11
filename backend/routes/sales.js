@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
   const filter = batchId ? { batchId } : {};
   const [items, total] = await Promise.all([
     Sale.find(filter)
-      .sort({ date: 1 })
+      .sort({ date: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
       .lean(),
