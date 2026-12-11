@@ -1,23 +1,51 @@
 .upload-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
   padding: 1.5rem;
-  max-width: 480px;
-  margin: 1.5rem auto;
-  text-align: center;
-  font-family: Arial, sans-serif;
+  margin: 0 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.upload-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  flex: 1 0 auto;
+  min-width: 220px;
+}
+
+input[type='file'] {
+  font-size: 0.9rem;
 }
 
 button {
-  margin-left: 0.5rem;
-  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.2rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .error {
-  color: #c0392b;
+  width: 100%;
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.85rem;
 }
 
 .success {
-  color: #27ae60;
+  width: 100%;
+  margin: 0;
+  color: var(--color-success);
+  font-size: 0.85rem;
 }

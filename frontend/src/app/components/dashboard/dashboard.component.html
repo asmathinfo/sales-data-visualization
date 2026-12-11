@@ -1,42 +1,62 @@
 <div class="dashboard">
-  <p *ngIf="loading">Loading sales data...</p>
-  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p *ngIf="loading" class="status-text">Loading sales data...</p>
+  <p class="status-text error" *ngIf="errorMessage">{{ errorMessage }}</p>
 
   <ng-container *ngIf="summary && !loading">
-    <div class="totals">
-      <div class="stat">
-        <span class="label">Total Revenue</span>
-        <span class="value">{{ summary.totals.totalRevenue | number: '1.0-2' }}</span>
+    <div class="stats-grid">
+      <div class="stat-card accent-primary">
+        <span class="stat-label">Total Revenue</span>
+        <span class="stat-value">₹{{ summary.totals.totalRevenue | number: '1.0-0' }}</span>
       </div>
-      <div class="stat">
-        <span class="label">Total Quantity</span>
-        <span class="value">{{ summary.totals.totalQuantity }}</span>
+      <div class="stat-card accent-cyan">
+        <span class="stat-label">Orders</span>
+        <span class="stat-value">{{ summary.totals.orders }}</span>
       </div>
-      <div class="stat">
-        <span class="label">Orders</span>
-        <span class="value">{{ summary.totals.orders }}</span>
+      <div class="stat-card accent-green">
+        <span class="stat-label">Avg Order Value</span>
+        <span class="stat-value">₹{{ avgOrderValue | number: '1.0-0' }}</span>
+      </div>
+      <div class="stat-card accent-amber">
+        <span class="stat-label">Units Sold</span>
+        <span class="stat-value">{{ summary.totals.totalQuantity }}</span>
+      </div>
+      <div class="stat-card accent-purple">
+        <span class="stat-label">Top Product</span>
+        <span class="stat-value text-value">{{ topProduct }}</span>
+      </div>
+      <div class="stat-card accent-pink">
+        <span class="stat-label">Top Region</span>
+        <span class="stat-value text-value">{{ topRegion }}</span>
       </div>
     </div>
 
     <div class="charts-grid">
       <div class="chart-card">
         <h3>Revenue by Month</h3>
-        <canvas baseChart [data]="monthlyChartData" [options]="lineOptions" type="line"></canvas>
+        <div class="chart-area">
+          <canvas baseChart [data]="monthlyChartData" [options]="lineOptions" type="line"></canvas>
+        </div>
       </div>
 
       <div class="chart-card">
         <h3>Top Products</h3>
-        <canvas baseChart [data]="productChartData" [options]="barOptions" type="bar"></canvas>
+        <div class="chart-area">
+          <canvas baseChart [data]="productChartData" [options]="barOptions" type="bar"></canvas>
+        </div>
       </div>
 
       <div class="chart-card">
         <h3>Revenue by Category</h3>
-        <canvas baseChart [data]="categoryChartData" [options]="pieOptions" type="pie"></canvas>
+        <div class="chart-area">
+          <canvas baseChart [data]="categoryChartData" [options]="pieOptions" type="pie"></canvas>
+        </div>
       </div>
 
       <div class="chart-card">
         <h3>Revenue by Region</h3>
-        <canvas baseChart [data]="regionChartData" [options]="barOptions" type="bar"></canvas>
+        <div class="chart-area">
+          <canvas baseChart [data]="regionChartData" [options]="barOptions" type="bar"></canvas>
+        </div>
       </div>
     </div>
   </ng-container>

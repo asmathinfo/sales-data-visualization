@@ -1,5 +1,5 @@
 <div class="upload-card">
-  <h2>Upload Sales Excel File</h2>
+  <h2>📊 Upload Sales Excel File</h2>
   <input type="file" accept=".xlsx,.xls,.csv" (change)="onFileSelected($event)" />
   <button (click)="upload()" [disabled]="uploading">
     {{ uploading ? 'Uploading...' : 'Upload' }}
